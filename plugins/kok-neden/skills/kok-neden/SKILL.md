@@ -83,7 +83,12 @@ Dur. Varsayımları, logu ve yeniden üretme adımlarını baştan gözden geçi
 
 ## 4. Düzelt
 
-Önce kullanıcıya nedeni, kanıtı ve yapacağın düzeltmeyi kısaca yaz.
+Kodu yazmadan önce:
+
+1. Düzeltmeden sonra doğru olması gereken davranışları listele: bildirilen hata, sınır değerleri, sonraki çağrılar ve bozulmaması gereken mevcut davranış.
+2. Birden fazla düzeltme yolu varsa her birini bu listeye göre karşılaştır. Listenin tamamını karşılayan en küçük değişikliği seç.
+
+Sonra kullanıcıya nedeni, kanıtı ve yapacağın düzeltmeyi kısaca yaz.
 
 Değişiklik küçük, görev kapsamında ve kolay geri alınabilir ise onay beklemeden uygula. Şu durumlarda uygulamadan önce açık onay al:
 
@@ -92,17 +97,19 @@ Değişiklik küçük, görev kapsamında ve kolay geri alınabilir ise onay bek
 - Giriş, yetki ya da güvenlik kodu
 - Mimari, genel arayüz, büyük bağımlılık ya da sürüm değişikliği
 - İstenen kapsamı aşan iş
-- Birbirinden belirgin farklı birden fazla makul çözüm
+- Karşılaştırmadan sonra birbirinden belirgin farklı birden fazla makul çözüm kalması
 
 Düzeltmeyi nedenin doğduğu yerde yap. İlgisiz temizlik ve yeniden yazma ekleme, projenin mevcut yapısını koru. Ortak kullanılan bir fonksiyonu değiştiriyorsan onu çağıran yerleri bul, testlerini 5. aşamada çalıştır.
 
 Aynı hatalı kalıbı projenin geri kalanında ara. Bulduklarını bildir, kapsam dışındakileri sormadan değiştirme.
 
+Düzeltme tutmazsa üstüne yama ekleme. Değişikliğini geri al, yeni gözlemi kanıta ekle ve 2. aşamaya dön.
+
 ## 5. Doğrula
 
 1. İlk hata senaryosunu aynı koşullarda tekrar çalıştır.
 2. İlgili testleri ve derlemeyi çalıştır.
-3. Düzeltmenin kendisini sına. Başarısız testin kapsamadığı en az bir koşulu dene: ikinci çağrı, araya zaman girmesi, sınır değeri ya da başka bir çağıran. Eklediğin değerin ne zaman hesaplandığına bak: modül yüklenirken bir kez mi, her çağrıda mı?
+3. Düzeltmenin kendisini sına. 4. aşamadaki listeden başarısız testin kapsamadığı en az bir koşulu dene: ikinci çağrı, araya zaman girmesi, sınır değeri ya da başka bir çağıran. Eklediğin değerin ne zaman hesaplandığına bak: modül yüklenirken bir kez mi, her çağrıda mı?
 4. Uygunsa bu hatayı yakalayan bir test ekle. Testin düzeltme olmadan başarısız olduğunu gör.
 5. Geçici logları ve deneme kodunu temizle.
 6. `git diff` çıktısını oku, yalnızca gereken değişikliklerin kaldığından emin ol.
@@ -116,6 +123,7 @@ Aynı hatalı kalıbı projenin geri kalanında ara. Bulduklarını bildir, kaps
 - Nedenini bilmeden `try/catch`, null kontrolü, bekleme süresi ya da yeniden deneme eklemek
 - Testi geçsin diye değiştirmek, atlamak, silmek ya da süre sınırını yükseltmek
 - Düzeltmeyi yalnızca başarısız test artık geçtiği için doğru saymak
+- Tutmayan düzeltmenin üstüne ikinci bir düzeltme eklemek
 - Uyarıyı veya hatayı susturmak
 - "Muhtemelen budur" diyerek kalıcı kod yazmak
 - Paketleri ya da önbelleği sıfırlayıp nedeni aramadan konuyu kapatmak

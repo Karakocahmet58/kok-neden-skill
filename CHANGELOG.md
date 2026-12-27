@@ -4,6 +4,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
+### Added
+
+- Before writing a fix, `kok-neden` lists the behavior that must hold afterwards, compares the possible fixes against that list and picks the smallest change that meets all of it.
+- A fix that fails is reverted and the search for the cause starts again. A second fix is not stacked on top. This is also a stop sign.
+
+These rules aim at a correct fix on the first attempt. They have not been tried in a Claude session yet.
+
 ## [0.2.0] - 2026-12-27
 
 ### Added
