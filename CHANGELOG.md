@@ -4,6 +4,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
+### Added
+
+- `kok-neden` now tests the fix itself under a condition the failing test does not cover, and checks when an added value is computed. Reason: in Luigi, a fix that set `last_active=time.time()` as a default argument passed its test but computed the time once, when the module loaded.
+- Guidance for hangs, timeouts and slow code, and for causes that sit in a shared helper or a dependency.
+- Callers of a shared function are found and their tests run after it changes.
+- A remembered upstream patch counts as a hypothesis and needs an experiment too.
+- Two more stop signs: raising a test's time limit, and trusting a fix only because the failing test passes.
+
+The new rules come from reading eight past bugs of open source projects. They have not been tried in a Claude session yet.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added

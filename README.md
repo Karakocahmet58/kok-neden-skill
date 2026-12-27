@@ -17,7 +17,7 @@ Bir hatayı düzeltmesi istendiğinde Claude bazen ilk şüphelendiği satırı 
 2. İzini sür: değerin doğrudan yanlışa döndüğü ilk yeri bul.
 3. Kanıtla: her hipotez için küçük, geri alınabilir bir deney yap ve hangi sonucun onu çürüteceğini baştan yaz.
 4. Düzelt: değişikliği nedenin doğduğu yerde yap. Küçük değişiklik onay beklemez, riskli olanda (veritabanı şeması, giriş kodu, yayındaki sistem gibi) Claude önce sorar.
-5. Doğrula: ilk hata senaryosunu ve ilgili testleri tekrar çalıştır.
+5. Doğrula: ilk hata senaryosunu ve ilgili testleri tekrar çalıştır, düzeltmeyi testin kapsamadığı bir koşulda da dene.
 
 İki hipotez tutmazsa Claude durup kanıtı baştan inceler. Yazım hatası gibi nedeni ortada olan hatalarda aynı adımlar bir iki cümlede geçilir.
 
@@ -25,9 +25,11 @@ Kuralların tamamı [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) dosy
 
 ### Durum
 
-Bu ilk sürüm. Özel bir projenin geçmişinden alınan üç gerçek hatada denendi: Chrome'da sayfa çökmesi, vazgeçilen indirmenin hata sayılması ve Windows derlemesinde karakter kodlaması. Her birinde düzeltmeden önceki koda dönüldü. Bulunan neden, projede sonradan yapılan düzeltmeyle üçünde de aynı çıktı.
+Sürüm 0.2.0. İlk sürüm (0.1.0) özel bir projenin geçmişinden alınan üç gerçek hatada denendi: Chrome'da sayfa çökmesi, vazgeçilen indirmenin hata sayılması ve Windows derlemesinde karakter kodlaması. Her birinde düzeltmeden önceki koda dönüldü. Bulunan neden, projede sonradan yapılan düzeltmeyle üçünde de aynı çıktı.
 
-Denemeler küçük ve sınırlı. Hataların commit başlıkları önceden biliniyordu, bu da ipucu verdi. Chrome ve Windows davranışı Linux'ta taklit edildi. Skill olmadan aynı işin nasıl gideceği ölçülmedi. Sen de denersen gördüğünü [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) olarak yazabilirsin.
+Denemeler küçük ve sınırlı. Hataların commit başlıkları önceden biliniyordu, bu da ipucu verdi. Chrome ve Windows davranışı Linux'ta taklit edildi. Skill olmadan aynı işin nasıl gideceği ölçülmedi.
+
+0.2.0 ile gelen kurallar, açık kaynak projelerin sekiz eski hatası incelenerek yazıldı. Bu kurallar henüz bir Claude oturumunda denenmedi. Ayrıntı [CHANGELOG.md](CHANGELOG.md) dosyasında. Sen de denersen gördüğünü [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) olarak yazabilirsin.
 
 ### Kurulum
 
@@ -103,7 +105,7 @@ When asked to fix a bug, Claude sometimes changes the first line it suspects. Th
 2. Trace: find the first place where a correct value turned wrong.
 3. Prove: give each hypothesis a small, reversible experiment and write down which result would disprove it.
 4. Fix: make the change where the cause starts. Small changes go ahead. Claude asks first for risky ones, such as database schema, sign-in code or a live system.
-5. Verify: run the original failure and the related tests again.
+5. Verify: run the original failure and the related tests again, and try the fix under a condition the test does not cover.
 
 After two failed hypotheses Claude stops and reviews the evidence. Errors with an obvious cause, like a typo, get the same steps in a sentence or two.
 
@@ -111,9 +113,11 @@ The instructions in [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) are 
 
 ### Status
 
-This is the first version. It was tried on three real bugs from the history of one private project: a page crash in Chrome, a cancelled download reported as an error, and a character encoding failure in a Windows build. Each trial started from the code before the fix. In all three the cause found matched the fix the project had made.
+Version 0.2.0. The first version (0.1.0) was tried on three real bugs from the history of one private project: a page crash in Chrome, a cancelled download reported as an error, and a character encoding failure in a Windows build. Each trial started from the code before the fix. In all three the cause found matched the fix the project had made.
 
-The trials were small. The commit titles were known beforehand, which gave a hint. Chrome and Windows behavior was simulated on Linux. The same work without the skill was not measured. If you try it, please open an [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) with what you saw.
+The trials were small. The commit titles were known beforehand, which gave a hint. Chrome and Windows behavior was simulated on Linux. The same work without the skill was not measured.
+
+The rules added in 0.2.0 were written after reading eight past bugs of open source projects. They have not been tried in a Claude session yet. See [CHANGELOG.md](CHANGELOG.md). If you try it, please open an [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) with what you saw.
 
 ### Install
 

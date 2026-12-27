@@ -10,7 +10,7 @@ Claude'a bir hatayı düzeltmesini söylediğinde önce nedeni bulup deneyle kan
 2. Traces the wrong value back to the first place it went wrong.
 3. Proves the cause: each hypothesis gets a small, reversible experiment and a result that would disprove it. After two failed hypotheses Claude stops and reviews the evidence.
 4. Fixes the cause where it starts. Small changes go ahead. Claude asks first for risky ones, such as database schema, sign-in or production changes.
-5. Verifies by running the original failure again, along with the related tests.
+5. Verifies by running the original failure again, along with the related tests, and tries the fix under a condition the test does not cover.
 
 Small errors with an obvious cause, like a typo, get the same steps in a sentence or two.
 
@@ -32,7 +32,7 @@ In Claude Code you can also call it by name with `/kok-neden:kok-neden`.
 
 ## Limits
 
-- This is an early version. It was tried on three past bugs of one private project, the kinds in the example prompts above. The cause found matched the project's own fix each time. The commit titles were known beforehand, Chrome and Windows behavior was simulated on Linux, and work without the skill was not measured.
+- This is an early version. Version 0.1.0 was tried on three past bugs of one private project, the kinds in the example prompts above. The cause found matched the project's own fix each time. The commit titles were known beforehand, Chrome and Windows behavior was simulated on Linux, and work without the skill was not measured. The rules added in 0.2.0 have not been tried in a Claude session yet.
 - Investigation takes more steps than a quick guess, so fixes can take longer.
 - If Claude can't run the project, it can't prove the cause by experiment. The skill tells it to say so.
 
@@ -50,4 +50,4 @@ Bu skill, kök neden kanıtlanmadan kalıcı kod değişikliği yapılmasını e
 
 Küçük düzeltmeyi kendisi yapar. Veri silme, veritabanı şeması, giriş ve yetki kodu ya da yayındaki sistem gibi riskli konularda önce onay ister. İki hipotez tutmazsa durup kanıtı baştan inceler.
 
-Bu ilk sürümdür. Özel bir projenin üç eski hatasında denendi ve bulunan neden üçünde de projenin kendi düzeltmesiyle aynı çıktı. Denemelerin sınırları yukarıdaki Limits bölümünde yazıyor. Eklentide betik yoktur, veri toplamaz, hiçbir servise bağlanmaz.
+Bu erken bir sürümdür. 0.1.0 özel bir projenin üç eski hatasında denendi ve bulunan neden üçünde de projenin kendi düzeltmesiyle aynı çıktı. 0.2.0 ile eklenen kurallar henüz bir Claude oturumunda denenmedi. Denemelerin sınırları yukarıdaki Limits bölümünde yazıyor. Eklentide betik yoktur, veri toplamaz, hiçbir servise bağlanmaz.
