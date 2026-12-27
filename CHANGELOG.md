@@ -4,6 +4,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
+### Added
+
+- When one cause does not explain every symptom, `kok-neden` looks for a second, independent cause and tests each one alone. This came from the tqdm trial.
+- The report is written in the language the user writes in.
+- `evals/` with four cases and `tools/eval.py`, which runs them through `claude plugin eval` with and without the plugin. CI checks the fixtures. No results yet.
+- `TRIALS.md` with three trials on public bugs that anyone can repeat.
+- Troubleshooting section in the plugin README.
+
+### Changed
+
+- The example prompts now use public projects at fixed commits, in place of a private project.
+
 ## [0.3.0] - 2026-12-27
 
 ### Added

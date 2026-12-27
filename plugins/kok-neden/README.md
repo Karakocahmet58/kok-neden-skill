@@ -1,6 +1,6 @@
 # Kök Neden
 
-A debugging skill for Claude. When you ask Claude to fix a bug, it has to find the cause and prove it with an experiment before it makes a lasting code change. "Kök neden" is Turkish for "root cause". The instructions are written in Turkish, and the skill also loads for requests like "fix this" in English.
+A debugging skill for Claude. When you ask Claude to fix a bug, it has to find the cause and prove it with an experiment before it makes a lasting code change. "Kök neden" is Turkish for "root cause". The instructions are written in Turkish, and Claude reports in the language you write in. The skill is meant to load for requests like "fix this" in English too.
 
 Claude'a bir hatayı düzeltmesini söylediğinde önce nedeni bulup deneyle kanıtlamasını, sonra düzeltmesini sağlayan skill. [Türkçe açıklama aşağıda.](#türkçe)
 
@@ -24,15 +24,47 @@ Other ways to install are in the [repository README](https://github.com/Karakoca
 
 ## Example prompts
 
-- "Görünüm değişince sayfa Chrome'da çöküyor, düzelt." (The page crashes in Chrome when the view changes, fix it.)
-- "Cancelling a download shows an error message. Fix this."
-- "Windows derlemesi UnicodeEncodeError veriyor, Mac'te sorun yok. Nedenini bul." (The Windows build fails with UnicodeEncodeError and the Mac build is fine. Find the cause.)
+Each example is a real bug in a public project at a fixed commit. Version 0.3.0 was tried on the same three bugs, starting from their failing tests. The results are in [TRIALS.md](https://github.com/Karakocahmet58/kok-neden-skill/blob/main/TRIALS.md). Get the code, open Claude in that folder and paste the prompt.
 
-In Claude Code you can also call it by name with `/kok-neden:kok-neden`.
+1. Progress bar crash in tqdm:
+
+   ```bash
+   git clone https://github.com/tqdm/tqdm && cd tqdm
+   git checkout bef86db56654d271838b145ad77f7040a73a7b4d
+   ```
+
+   "`for i in tqdm(range(3)): pass` crashes with TypeError: object of type 'NoneType' has no len(). Colored descriptions also get an extra reset code at the end of the line. Fix this."
+
+2. Log file crash in PySnooper (needs the packages `decorator`, `future` and `six`):
+
+   ```bash
+   git clone https://github.com/cool-RR/PySnooper && cd PySnooper
+   git checkout 6e3d797be3fa0a746fb5b1b7c7fea78eb926c208
+   ```
+
+   "`@pysnooper.snoop('/tmp/snoop.log')` ile dosyaya yazdırınca NameError alıyorum, ekrana yazdırınca sorun yok. Şunu düzelt." (Writing the log to a file gives a NameError, printing to the screen works. Fix this.)
+
+3. Unclear error in Express (run `npm install` first):
+
+   ```bash
+   git clone https://github.com/expressjs/express && cd express
+   git checkout c3fb7e5adc1fd40e301ed1e25f0d5b5a393d0295
+   ```
+
+   "Rendering a view called `page.send` fails with 'this.engine is not a function', which tells me nothing. Find the cause and make the error say what is wrong."
+
+In Claude Code you can also call the skill by name with `/kok-neden:kok-neden`.
+
+## Troubleshooting
+
+- The skill did not load: mention "kok-neden" in your message or call it by name. In Claude Code, run `/reload-plugins` after installing.
+- Claude says it cannot prove the cause: it could not run the project. Give it the exact error text, the steps and the versions, or open the project where Claude can run commands.
+- Claude stops and asks before the fix: the change touches data, sign-in code, a live system or more than one reasonable solution. Answer the question and it goes on.
+- The investigation is too long for a small bug: say that the cause is known and name the line. Claude still checks it before changing code.
 
 ## Limits
 
-- This is an early version. Version 0.1.0 was tried on three past bugs of one private project, the kinds in the example prompts above. The cause found matched the project's own fix each time. The commit titles were known beforehand, Chrome and Windows behavior was simulated on Linux, and work without the skill was not measured. The rules added in 0.2.0 and 0.3.0 have not been tried in a Claude session yet.
+- This is an early version. Version 0.1.0 was tried on three past bugs of a private project and 0.3.0 on the three public bugs above. Claude found the cause each time. These were small trials by the author, and Claude may already know the public projects. Whether the skill does better than Claude alone has not been measured.
 - Investigation takes more steps than a quick guess, so fixes can take longer.
 - If Claude can't run the project, it can't prove the cause by experiment. The skill tells it to say so.
 
@@ -50,4 +82,6 @@ Bu skill, kök neden kanıtlanmadan kalıcı kod değişikliği yapılmasını e
 
 Küçük düzeltmeyi kendisi yapar. Veri silme, veritabanı şeması, giriş ve yetki kodu ya da yayındaki sistem gibi riskli konularda önce onay ister. İki hipotez tutmazsa durup kanıtı baştan inceler.
 
-Bu erken bir sürümdür. 0.1.0 özel bir projenin üç eski hatasında denendi ve bulunan neden üçünde de projenin kendi düzeltmesiyle aynı çıktı. 0.2.0 ve 0.3.0 ile eklenen kurallar henüz bir Claude oturumunda denenmedi. Denemelerin sınırları yukarıdaki Limits bölümünde yazıyor. Eklentide betik yoktur, veri toplamaz, hiçbir servise bağlanmaz.
+Örnek istekler yukarıdaki Example prompts bölümünde. Üçü de herkese açık projelerden, sabit bir commit'teki gerçek hatalar. Skill yüklenmezse mesajında "kok-neden" yaz.
+
+Bu erken bir sürümdür. 0.1.0 özel bir projenin üç eski hatasında, 0.3.0 yukarıdaki üç açık kaynak hatasında denendi. Neden her seferinde bulundu. Bunlar küçük denemeler ve skill'in Claude'dan tek başına daha iyi sonuç verip vermediği ölçülmedi. Eklentide betik yoktur, veri toplamaz, hiçbir servise bağlanmaz.

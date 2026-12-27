@@ -9,7 +9,9 @@ Claude'un bir hatayı düzeltmeden önce kök nedenini kanıtlamasını sağlaya
 - `plugins/kok-neden/skills/kok-neden/SKILL.md`: skill'in kendisi. Kurallarını kullanıcıya sormadan değiştirme.
 - `plugins/kok-neden/`: kullanıcılara giden eklenti. Anthropic'in dizini yalnızca bu klasörü okur, README'si tanıtım metni olur.
 - `.claude-plugin/marketplace.json`: Claude Code eklenti pazarı dosyası.
-- `tools/`: denetim ve paketleme betikleri.
+- `evals/`: skill'li ve skill'siz karşılaştırma vakaları. `tools/eval.py` bunları eklentinin geçici bir kopyasında çalıştırır.
+- `TRIALS.md`: herkesin tekrarlayabileceği denemeler.
+- `tools/`: denetim, ölçüm ve paketleme betikleri.
 
 ## Komutlar
 
@@ -18,8 +20,9 @@ Windows'ta `python3` yerine `python` gerekebilir.
 ```bash
 pip install -r requirements-dev.txt
 python3 tools/validate.py
-python3 tools/lint_prose.py README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md plugins/kok-neden/README.md
+python3 tools/lint_prose.py README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md TRIALS.md plugins/kok-neden/README.md
 claude plugin validate --strict --profile directory plugins/kok-neden
+python3 tools/eval.py --check
 python3 tools/package.py
 claude --plugin-dir plugins/kok-neden   # skill'i yüklü bir oturumda dener
 ```

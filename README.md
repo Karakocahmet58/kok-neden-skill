@@ -25,11 +25,12 @@ Kuralların tamamı [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) dosy
 
 ### Durum
 
-Sürüm 0.3.0. İlk sürüm (0.1.0) özel bir projenin geçmişinden alınan üç gerçek hatada denendi: Chrome'da sayfa çökmesi, vazgeçilen indirmenin hata sayılması ve Windows derlemesinde karakter kodlaması. Her birinde düzeltmeden önceki koda dönüldü. Bulunan neden, projede sonradan yapılan düzeltmeyle üçünde de aynı çıktı.
+Sürüm 0.4.0, erken bir sürüm. İki küçük deneme yapıldı:
 
-Denemeler küçük ve sınırlı. Hataların commit başlıkları önceden biliniyordu, bu da ipucu verdi. Chrome ve Windows davranışı Linux'ta taklit edildi. Skill olmadan aynı işin nasıl gideceği ölçülmedi.
+- 0.1.0, özel bir projenin üç eski hatasında denendi. Commit başlıkları önceden biliniyordu, Chrome ve Windows davranışı Linux'ta taklit edildi.
+- 0.3.0, tqdm, PySnooper ve Express'in rastgele seçilen üç eski hatasında denendi. Projelerin kendi düzeltmelerine en son bakıldı. Bu denemeleri [TRIALS.md](TRIALS.md) dosyasındaki adımlarla tekrarlayabilirsin.
 
-0.2.0 ile gelen kurallar, açık kaynak projelerin sekiz eski hatası incelenerek yazıldı. 0.3.0, düzeltmenin ilk denemede doğru olması için kod yazılmadan önceki adımları ekledi. İki sürümün kuralları da henüz bir Claude oturumunda denenmedi. Ayrıntı [CHANGELOG.md](CHANGELOG.md) dosyasında. Sen de denersen gördüğünü [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) olarak yazabilirsin.
+Altısında da bulunan neden, projenin kendi düzeltmesiyle aynı çıktı. Açık kaynak projeleri Claude önceden biliyor olabilir. Skill olmadan aynı işin nasıl gideceği ölçülmedi, bunun için `evals/` klasöründe dört vaka hazır. Sen de denersen gördüğünü [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) olarak yazabilirsin.
 
 ### Kurulum
 
@@ -64,11 +65,13 @@ Claude.ai: [eklentiler sayfasında](https://claude.ai/customize/plugins) Add > A
 
 ### Kullanım
 
-Hata düzeltme istediğinde skill kendiliğinden yüklenir. Örnek istekler:
+Skill, hata düzeltme istediğinde kendiliğinden yüklenecek şekilde yazıldı. Örnek istekler:
 
-- "Görünüm değişince sayfa Chrome'da çöküyor, düzelt."
-- "İndirmeden vazgeçince hata mesajı çıkıyor, düzelt."
-- "Windows derlemesi UnicodeEncodeError veriyor, Mac'te sorun yok. Nedenini bul."
+- "Sayfa açılınca TypeError veriyor, şunu düzelt."
+- "Testler dünden beri kırmızı. Nedenini bul."
+- "Rapor toplamı yanlış çıkıyor, düzelt."
+
+Hazır kodla denemek için [eklentinin README'sinde](plugins/kok-neden/README.md#example-prompts) açık kaynak projelerden üç gerçek hata var.
 
 Adıyla çağırmak için Claude Code'da eklenti olarak kurduysan `/kok-neden:kok-neden`, klasörü kopyaladıysan `/kok-neden` yaz.
 
@@ -85,9 +88,13 @@ Python 3.10 veya üstü ve PyYAML gerekir:
 ```bash
 pip install -r requirements-dev.txt
 python3 tools/validate.py     # Agent Skills kurallarına göre denetler
-python3 tools/lint_prose.py README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md plugins/kok-neden/README.md
+python3 tools/lint_prose.py README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md TRIALS.md plugins/kok-neden/README.md
 python3 tools/package.py      # dist/kok-neden.zip ve dist/kok-neden.skill üretir
+python3 tools/eval.py --check # deneme vakalarını denetler, model çağırmaz
+python3 tools/eval.py --case worker-time --runs 1   # skill'li ve skill'siz karşılaştırma
 ```
+
+Son komut Claude hesabının kullanımından harcar. Seçenek vermezsen dört vakanın her biri skill'li ve skill'siz üçer kez çalışır.
 
 `v` ile başlayan bir etiket gönderildiğinde GitHub Actions paketi bir Release'e ekler. Katkı için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bak.
 
@@ -113,11 +120,12 @@ The instructions in [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) are 
 
 ### Status
 
-Version 0.3.0. The first version (0.1.0) was tried on three real bugs from the history of one private project: a page crash in Chrome, a cancelled download reported as an error, and a character encoding failure in a Windows build. Each trial started from the code before the fix. In all three the cause found matched the fix the project had made.
+Version 0.4.0, an early version. There were two small rounds of trials:
 
-The trials were small. The commit titles were known beforehand, which gave a hint. Chrome and Windows behavior was simulated on Linux. The same work without the skill was not measured.
+- 0.1.0 was tried on three past bugs of a private project. The commit titles were known beforehand, and Chrome and Windows behavior was simulated on Linux.
+- 0.3.0 was tried on three randomly picked past bugs of tqdm, PySnooper and Express. The projects' own fixes were opened last. You can repeat these with the steps in [TRIALS.md](TRIALS.md).
 
-The rules added in 0.2.0 were written after reading eight past bugs of open source projects. Version 0.3.0 added steps to take before writing code, so that the first fix is more likely to be correct. The rules of both versions have not been tried in a Claude session yet. See [CHANGELOG.md](CHANGELOG.md). If you try it, please open an [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) with what you saw.
+In all six the cause found matched the project's own fix. Claude may already know the open source projects. The same work without the skill was not measured. `evals/` has four cases ready for that. If you try it, please open an [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) with what you saw.
 
 ### Install
 
@@ -145,6 +153,15 @@ Claude.ai: on the [plugins page](https://claude.ai/customize/plugins) choose Add
 - Investigation takes more steps than a quick guess, so a fix can take longer.
 - If Claude can't run the project, it can't prove the cause by experiment. The skill tells it to say so.
 - The skill is only instructions. Claude may not follow every rule every time.
+
+### Compare with and without the skill
+
+```bash
+python3 tools/eval.py --check                      # checks the cases, calls no model
+python3 tools/eval.py --case worker-time --runs 1  # one case, with and without the skill
+```
+
+The second command uses your Claude account. Without options, each of the four cases runs three times with the skill and three times without it.
 
 ### License
 

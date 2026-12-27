@@ -71,7 +71,7 @@ Durum doğrulandı, çürütüldü ya da belirsiz olabilir.
 Dört sorunun cevabı da kanıta dayanıyorsa 4. aşamaya geç:
 
 1. Hata hangi satırda ya da ayarda doğuyor?
-2. Bu neden, görülen belirtilerin hepsini açıklıyor mu?
+2. Bu neden, görülen belirtilerin hepsini açıklıyor mu? Açıklamıyorsa ikinci, bağımsız bir neden ara ve her nedeni tek başına sına.
 3. Hata neden şimdi ya da yalnızca bu koşulda çıkıyor?
 4. Nedeni ortadan kaldıran ya da tetikleyen bir deneyde sonuç beklendiği gibi değişti mi?
 
@@ -134,7 +134,7 @@ Bunu açıkça söyle. Elediğin nedenleri, kalan en güçlü olasılığı ve o
 
 ## Rapor
 
-Boyunu hatanın boyuna göre ayarla. Dosya, satır, log ve test sonucu uydurma.
+Kullanıcının yazdığı dilde yaz, başlıkları da o dile çevir. Boyunu hatanın boyuna göre ayarla. Dosya, satır, log ve test sonucu uydurma.
 
 - **Hata:** Ne oluyordu, hangi koşulda?
 - **Kök neden:** Dosya ve satırıyla

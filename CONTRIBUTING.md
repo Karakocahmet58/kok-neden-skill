@@ -11,7 +11,7 @@ Before you open a pull request, run the checks and add a line under "Unreleased"
 ```bash
 pip install -r requirements-dev.txt
 python3 tools/validate.py
-python3 tools/lint_prose.py README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md plugins/kok-neden/README.md
+python3 tools/lint_prose.py README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md TRIALS.md plugins/kok-neden/README.md
 python3 tools/package.py
 ```
 
