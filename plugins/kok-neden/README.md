@@ -24,15 +24,15 @@ Other ways to install are in the [repository README](https://github.com/Karakoca
 
 ## Example prompts
 
-- "Sepet toplamı bazen eksi çıkıyor, düzelt."
-- "The login test started failing after yesterday's merge. Fix this."
-- "Mac derlemesi başarısız oluyor, Windows'ta sorun yok. Nedenini bul."
+- "Görünüm değişince sayfa Chrome'da çöküyor, düzelt." (The page crashes in Chrome when the view changes, fix it.)
+- "Cancelling a download shows an error message. Fix this."
+- "Windows derlemesi UnicodeEncodeError veriyor, Mac'te sorun yok. Nedenini bul." (The Windows build fails with UnicodeEncodeError and the Mac build is fine. Find the cause.)
 
 In Claude Code you can also call it by name with `/kok-neden:kok-neden`.
 
 ## Limits
 
-- This is an early version. It has not been tested on real bugs yet, and there are no measured results.
+- This is an early version. It was tried on three past bugs of one private project, the kinds in the example prompts above. The cause found matched the project's own fix each time. The commit titles were known beforehand, Chrome and Windows behavior was simulated on Linux, and work without the skill was not measured.
 - Investigation takes more steps than a quick guess, so fixes can take longer.
 - If Claude can't run the project, it can't prove the cause by experiment. The skill tells it to say so.
 
@@ -50,4 +50,4 @@ Bu skill, kök neden kanıtlanmadan kalıcı kod değişikliği yapılmasını e
 
 Küçük düzeltmeyi kendisi yapar. Veri silme, veritabanı şeması, giriş ve yetki kodu ya da yayındaki sistem gibi riskli konularda önce onay ister. İki hipotez tutmazsa durup kanıtı baştan inceler.
 
-Bu ilk sürümdür ve gerçek hatalarda henüz denenmedi. Eklentide betik yoktur, veri toplamaz, hiçbir servise bağlanmaz.
+Bu ilk sürümdür. Özel bir projenin üç eski hatasında denendi ve bulunan neden üçünde de projenin kendi düzeltmesiyle aynı çıktı. Denemelerin sınırları yukarıdaki Limits bölümünde yazıyor. Eklentide betik yoktur, veri toplamaz, hiçbir servise bağlanmaz.

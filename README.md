@@ -25,7 +25,9 @@ Kuralların tamamı [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) dosy
 
 ### Durum
 
-Bu ilk sürüm. Gerçek hatalarda henüz denenmedi, ölçülmüş bir sonucu yok. Denersen gördüğünü [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) olarak yazabilirsin.
+Bu ilk sürüm. Özel bir projenin geçmişinden alınan üç gerçek hatada denendi: Chrome'da sayfa çökmesi, vazgeçilen indirmenin hata sayılması ve Windows derlemesinde karakter kodlaması. Her birinde düzeltmeden önceki koda dönüldü. Bulunan neden, projede sonradan yapılan düzeltmeyle üçünde de aynı çıktı.
+
+Denemeler küçük ve sınırlı. Hataların commit başlıkları önceden biliniyordu, bu da ipucu verdi. Chrome ve Windows davranışı Linux'ta taklit edildi. Skill olmadan aynı işin nasıl gideceği ölçülmedi. Sen de denersen gördüğünü [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) olarak yazabilirsin.
 
 ### Kurulum
 
@@ -62,9 +64,9 @@ Claude.ai: [eklentiler sayfasında](https://claude.ai/customize/plugins) Add > A
 
 Hata düzeltme istediğinde skill kendiliğinden yüklenir. Örnek istekler:
 
-- "Sepet toplamı bazen eksi çıkıyor, düzelt."
-- "Dünkü birleştirmeden sonra giriş testi başarısız oluyor."
-- "Mac derlemesi başarısız oluyor, Windows'ta sorun yok. Nedenini bul."
+- "Görünüm değişince sayfa Chrome'da çöküyor, düzelt."
+- "İndirmeden vazgeçince hata mesajı çıkıyor, düzelt."
+- "Windows derlemesi UnicodeEncodeError veriyor, Mac'te sorun yok. Nedenini bul."
 
 Adıyla çağırmak için Claude Code'da eklenti olarak kurduysan `/kok-neden:kok-neden`, klasörü kopyaladıysan `/kok-neden` yaz.
 
@@ -109,7 +111,9 @@ The instructions in [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) are 
 
 ### Status
 
-This is the first version. It has not been tested on real bugs yet and has no measured results. If you try it, please open an [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) with what you saw.
+This is the first version. It was tried on three real bugs from the history of one private project: a page crash in Chrome, a cancelled download reported as an error, and a character encoding failure in a Windows build. Each trial started from the code before the fix. In all three the cause found matched the fix the project had made.
+
+The trials were small. The commit titles were known beforehand, which gave a hint. Chrome and Windows behavior was simulated on Linux. The same work without the skill was not measured. If you try it, please open an [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) with what you saw.
 
 ### Install
 
