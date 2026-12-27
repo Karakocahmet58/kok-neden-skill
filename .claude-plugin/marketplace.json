@@ -1,0 +1,15 @@
+{
+  "name": "kok-neden-skill",
+  "description": "Kök neden: root cause first debugging skill for Claude, in Turkish",
+  "owner": {
+    "name": "Ahmet Karakoç",
+    "url": "https://github.com/Karakocahmet58"
+  },
+  "plugins": [
+    {
+      "name": "kok-neden",
+      "source": "./plugins/kok-neden",
+      "description": "Root cause first debugging, with instructions in Turkish. Claude reproduces the bug, proves its cause with an experiment, then fixes it at the source."
+    }
+  ]
+}

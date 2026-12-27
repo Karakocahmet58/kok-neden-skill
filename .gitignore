@@ -1,0 +1,17 @@
+# Build output
+dist/
+*.zip
+*.skill
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,14 @@
+{
+  "name": "kok-neden",
+  "displayName": "Kök Neden",
+  "version": "0.1.0",
+  "description": "Root cause first debugging, with instructions in Turkish. Claude reproduces the bug, proves its cause with an experiment, then fixes it at the source.",
+  "author": {
+    "name": "Ahmet Karakoç",
+    "url": "https://github.com/Karakocahmet58"
+  },
+  "homepage": "https://github.com/Karakocahmet58/kok-neden-skill",
+  "repository": "https://github.com/Karakocahmet58/kok-neden-skill",
+  "license": "MIT",
+  "keywords": ["debugging", "root-cause", "bug-fix", "turkish"]
+}
