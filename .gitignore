@@ -15,3 +15,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Private notes and local Claude Code settings
+notlar/
+.claude/settings.local.json

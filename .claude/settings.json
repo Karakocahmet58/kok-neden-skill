@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/validate.py:*)",
+      "Bash(python3 tools/lint_prose.py:*)",
+      "Bash(python3 tools/package.py:*)",
+      "Bash(claude plugin validate:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)"
+    ]
+  }
+}
