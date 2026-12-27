@@ -4,6 +4,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-27
+
+### Changed
+
+- The plugin README no longer has setup commands. The directory's policy check rejects install steps and shell commands in the plugin folder. The steps for the example projects moved to `TRIALS.md`.
+- `kok-neden` describes the version control steps in words. The rules are the same.
+
+### Added
+
+- `tools/check_text.py` looks for this kind of text in the plugin folder. CI runs it.
+
 ## [0.4.0] - 2026-12-27
 
 ### Added

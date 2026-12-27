@@ -22,6 +22,7 @@ pip install -r requirements-dev.txt
 python3 tools/validate.py
 python3 tools/lint_prose.py README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md TRIALS.md plugins/kok-neden/README.md
 claude plugin validate --strict --profile directory plugins/kok-neden
+python3 tools/check_text.py
 python3 tools/eval.py --check
 python3 tools/package.py
 claude --plugin-dir plugins/kok-neden   # skill'i yüklü bir oturumda dener
@@ -35,4 +36,5 @@ claude --plugin-dir plugins/kok-neden   # skill'i yüklü bir oturumda dener
 - Metinlerde uzun tire, abartılı övgü ve başlıklarda emoji kullanma.
 - Denenmemiş bir şeyi denenmiş gibi yazma. Deneme yapılan özel projelerin adını herkese açık dosyalara koyma.
 - Eklentinin `name` alanını değiştirme. Yayımlanan sürümde `plugin.json` içindeki `version` alanını artır ve `CHANGELOG.md` dosyasına yaz.
+- Eklenti klasöründeki hiçbir metne kurulum adımı, kabuk komutu ya da paket yöneticisi adı yazma. Anthropic'in dizini 0.4.0'ı bu yüzden reddetti. Böyle adımlar depo README'sine ya da `TRIALS.md` dosyasına gider.
 - Eklenti klasörüne betik, hook, MCP sunucusu ya da anahtar örneği ekleme. `.gitattributes` dosyası da ekleme, Anthropic'in denetimine takılabilir.

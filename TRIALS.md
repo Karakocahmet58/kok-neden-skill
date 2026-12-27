@@ -12,6 +12,24 @@ Three past bugs, one each from tqdm, PySnooper and Express. A script picked them
 | PySnooper | `6e3d797be3fa0a746fb5b1b7c7fea78eb926c208` | `get_write_function` opens `output_path`, a name that does not exist. The parameter is called `output`. | Same line, same change |
 | Express | `c3fb7e5adc1fd40e301ed1e25f0d5b5a393d0295` | `View` in `lib/view.js` stores `require(mod).__express` without checking that the module has a view engine. | Same place, same change |
 
+To repeat a trial, get the project at the commit with the bug, open Claude in that folder and use the prompt from the [plugin README](plugins/kok-neden/README.md#example-prompts):
+
+```bash
+# 1. tqdm
+git clone https://github.com/tqdm/tqdm && cd tqdm
+git checkout bef86db56654d271838b145ad77f7040a73a7b4d
+
+# 2. PySnooper
+git clone https://github.com/cool-RR/PySnooper && cd PySnooper
+git checkout 6e3d797be3fa0a746fb5b1b7c7fea78eb926c208
+pip install decorator future six
+
+# 3. Express
+git clone https://github.com/expressjs/express && cd express
+git checkout c3fb7e5adc1fd40e301ed1e25f0d5b5a393d0295
+npm install
+```
+
 What the tests showed:
 
 - tqdm: 42 of 59 tests in `tests_tqdm.py` failed before the fix. Fixing the first cause alone left 2 failing. With both fixed, 58 passed and 1 was skipped. The project's own fix leaves `test_ansi_escape_codes` failing at that commit. Some timing tests in other files fail from run to run with either fix.
@@ -31,6 +49,6 @@ Three past bugs of a private project: a page crash in Chrome, a cancelled downlo
 
 ## Türkçe
 
-0.3.0 sürümü tqdm, PySnooper ve Express'in rastgele seçilen birer eski hatasında denendi. Yukarıdaki tabloda hatalı commit'ler, bulunan nedenler ve test sonuçları var. Üçünde de neden, projenin kendi düzeltmesiyle aynı yerde bulundu. Projelerin yamalarına iş bittikten sonra bakıldı.
+0.3.0 sürümü tqdm, PySnooper ve Express'in rastgele seçilen birer eski hatasında denendi. Yukarıda hatalı commit'ler, projeleri indirme komutları, bulunan nedenler ve test sonuçları var. Üçünde de neden, projenin kendi düzeltmesiyle aynı yerde bulundu. Projelerin yamalarına iş bittikten sonra bakıldı.
 
 Sınırlar: denemeyi 0.3.0 kurallarını yazan oturum yaptı, yani skill'in yeni bir oturumda kendiliğinden yüklenip yüklenmediği denenmedi. Başarısız test baştan verildi. Projeler tanınmış olduğu için Claude onları hatırlıyor olabilir, Express düzeltmesi yorum satırına kadar aynı çıktı. Skill'siz karşılaştırma yapılmadı.

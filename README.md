@@ -25,7 +25,7 @@ Kuralların tamamı [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) dosy
 
 ### Durum
 
-Sürüm 0.4.0, erken bir sürüm. İki küçük deneme yapıldı:
+Sürüm 0.4.1, erken bir sürüm. İki küçük deneme yapıldı:
 
 - 0.1.0, özel bir projenin üç eski hatasında denendi. Commit başlıkları önceden biliniyordu, Chrome ve Windows davranışı Linux'ta taklit edildi.
 - 0.3.0, tqdm, PySnooper ve Express'in rastgele seçilen üç eski hatasında denendi. Projelerin kendi düzeltmelerine en son bakıldı. Bu denemeleri [TRIALS.md](TRIALS.md) dosyasındaki adımlarla tekrarlayabilirsin.
@@ -71,7 +71,7 @@ Skill, hata düzeltme istediğinde kendiliğinden yüklenecek şekilde yazıldı
 - "Testler dünden beri kırmızı. Nedenini bul."
 - "Rapor toplamı yanlış çıkıyor, düzelt."
 
-Hazır kodla denemek için [eklentinin README'sinde](plugins/kok-neden/README.md#example-prompts) açık kaynak projelerden üç gerçek hata var.
+Hazır kodla denemek için [eklentinin README'sinde](plugins/kok-neden/README.md#example-prompts) açık kaynak projelerden üç gerçek hata var, projeleri indirme komutları [TRIALS.md](TRIALS.md) dosyasında.
 
 Adıyla çağırmak için Claude Code'da eklenti olarak kurduysan `/kok-neden:kok-neden`, klasörü kopyaladıysan `/kok-neden` yaz.
 
@@ -120,7 +120,7 @@ The instructions in [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) are 
 
 ### Status
 
-Version 0.4.0, an early version. There were two small rounds of trials:
+Version 0.4.1, an early version. There were two small rounds of trials:
 
 - 0.1.0 was tried on three past bugs of a private project. The commit titles were known beforehand, and Chrome and Windows behavior was simulated on Linux.
 - 0.3.0 was tried on three randomly picked past bugs of tqdm, PySnooper and Express. The projects' own fixes were opened last. You can repeat these with the steps in [TRIALS.md](TRIALS.md).

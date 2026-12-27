@@ -23,6 +23,8 @@ jobs:
         run: |
           python3 tools/lint_prose.py README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md TRIALS.md plugins/kok-neden/README.md
           python3 tools/lint_prose.py --headings-only plugins/kok-neden/skills/kok-neden/SKILL.md
+      - name: Check plugin text for the directory
+        run: python3 tools/check_text.py
       - name: Check JSON files
         run: python3 -m json.tool .claude-plugin/marketplace.json && python3 -m json.tool plugins/kok-neden/.claude-plugin/plugin.json
       - name: Check eval fixtures

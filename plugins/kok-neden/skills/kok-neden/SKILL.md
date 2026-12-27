@@ -22,7 +22,7 @@ Nedeni belirsiz, ara sıra görülen ya da birden fazla parçayı ilgilendiren h
 
 1. Beklenen ve gerçekleşen davranışı birer cümleyle yaz.
 2. Hata mesajını, stack trace'i ve ilgili logu baştan sona oku. İlk hatayı, onun yol açtığı sonraki hatalardan ayır.
-3. `git status` ve son değişikliklere bak. Kullanıcının kaydedilmemiş çalışması varsa ona dokunma.
+3. Sürüm kontrolünün durumuna ve son değişikliklere bak. Kullanıcının kaydedilmemiş çalışması varsa ona dokunma.
 4. İlgili kodu, testleri ve yapılandırmayı incele.
 5. Hatayı en az adımla yeniden üret. Mümkünse başarısız olan bir teste çevir.
 
@@ -44,7 +44,7 @@ Duruma uyanlara bak:
 - Takılma ve zaman aşımında işlemin hangi satırda beklediği
 - Yavaşlıkta girdi büyüdükçe sürenin nasıl arttığı
 
-Daha önce çalışıyorsa neyin değiştiğini ara: `git log`, `git diff`, gerekirse ayrı bir çalışma kopyasında `git bisect`. Projede çalışan benzer bir kod varsa bozuk olanla karşılaştır. Kütüphane davranışını tahmin etme, kullanılan sürümün belgesine ya da kaynağına bak.
+Daha önce çalışıyorsa neyin değiştiğini ara: commit geçmişi, sürümler arasındaki fark, gerekirse ayrı bir çalışma kopyasında commit'ler arasında ikili arama (bisect). Projede çalışan benzer bir kod varsa bozuk olanla karşılaştır. Kütüphane davranışını tahmin etme, kullanılan sürümün belgesine ya da kaynağına bak.
 
 ## 3. Kanıtla
 
@@ -112,7 +112,7 @@ Düzeltme tutmazsa üstüne yama ekleme. Değişikliğini geri al, yeni gözlemi
 3. Düzeltmenin kendisini sına. 4. aşamadaki listeden başarısız testin kapsamadığı en az bir koşulu dene: ikinci çağrı, araya zaman girmesi, sınır değeri ya da başka bir çağıran. Eklediğin değerin ne zaman hesaplandığına bak: modül yüklenirken bir kez mi, her çağrıda mı?
 4. Uygunsa bu hatayı yakalayan bir test ekle. Testin düzeltme olmadan başarısız olduğunu gör.
 5. Geçici logları ve deneme kodunu temizle.
-6. `git diff` çıktısını oku, yalnızca gereken değişikliklerin kaldığından emin ol.
+6. Değişikliklerin tam farkını (diff) oku, yalnızca gereken değişikliklerin kaldığından emin ol.
 
 Çalıştıramadığın bir testi geçmiş gibi gösterme. Neyin neden doğrulanamadığını söyle.
 

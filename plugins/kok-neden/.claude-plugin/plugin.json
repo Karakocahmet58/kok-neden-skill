@@ -1,7 +1,7 @@
 {
   "name": "kok-neden",
   "displayName": "Kök Neden",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Root cause first debugging, with instructions in Turkish. Claude reproduces the bug, proves its cause with an experiment, then fixes it at the source.",
   "author": {
     "name": "Ahmet Karakoç",

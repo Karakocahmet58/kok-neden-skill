@@ -2,7 +2,7 @@
 
 A debugging skill for Claude. When you ask Claude to fix a bug, it has to find the cause and prove it with an experiment before it makes a lasting code change. "Kök neden" is Turkish for "root cause". The instructions are written in Turkish, and Claude reports in the language you write in. The skill is meant to load for requests like "fix this" in English too.
 
-Claude'a bir hatayı düzeltmesini söylediğinde önce nedeni bulup deneyle kanıtlamasını, sonra düzeltmesini sağlayan skill. [Türkçe açıklama aşağıda.](#türkçe)
+Claude'a bir hatayı düzeltmesini söylediğinde önce nedeni bulup deneyle kanıtlamasını, sonra düzeltmesini sağlayan skill. Türkçe açıklama aşağıda.
 
 ## What it does
 
@@ -14,51 +14,28 @@ Claude'a bir hatayı düzeltmesini söylediğinde önce nedeni bulup deneyle kan
 
 Small errors with an obvious cause, like a typo, get the same steps in a sentence or two.
 
-## Install in Claude Code
-
-```
-/plugin install kok-neden --marketplace Karakocahmet58/kok-neden-skill
-```
-
-Other ways to install are in the [repository README](https://github.com/Karakocahmet58/kok-neden-skill#install).
-
 ## Example prompts
 
-Each example is a real bug in a public project at a fixed commit. Version 0.3.0 was tried on the same three bugs, starting from their failing tests. The results are in [TRIALS.md](https://github.com/Karakocahmet58/kok-neden-skill/blob/main/TRIALS.md). Get the code, open Claude in that folder and paste the prompt.
+Each example is a real bug in a public project at a fixed commit. Open Claude in a copy of the project at that commit and paste the prompt. Version 0.3.0 was tried on the same three bugs, starting from their failing tests. The steps to get each project and the results are in [the trial notes](https://github.com/Karakocahmet58/kok-neden-skill/blob/main/TRIALS.md).
 
-1. Progress bar crash in tqdm:
+1. A crash in tqdm, a progress bar library for Python. Commit `bef86db56654d271838b145ad77f7040a73a7b4d`.
 
-   ```bash
-   git clone https://github.com/tqdm/tqdm && cd tqdm
-   git checkout bef86db56654d271838b145ad77f7040a73a7b4d
-   ```
+   "The progress bar crashes on the first step with TypeError: object of type 'NoneType' has no len(). Colored descriptions also get an extra color reset at the end of the line. Fix this."
 
-   "`for i in tqdm(range(3)): pass` crashes with TypeError: object of type 'NoneType' has no len(). Colored descriptions also get an extra reset code at the end of the line. Fix this."
+2. A crash in PySnooper, a debugging tool for Python. Commit `6e3d797be3fa0a746fb5b1b7c7fea78eb926c208`.
 
-2. Log file crash in PySnooper (needs the packages `decorator`, `future` and `six`):
+   "Logu dosyaya yazdırınca NameError alıyorum, ekrana yazdırınca sorun yok. Şunu düzelt." (Writing the log to a file gives a NameError, printing to the screen works. Fix this.)
 
-   ```bash
-   git clone https://github.com/cool-RR/PySnooper && cd PySnooper
-   git checkout 6e3d797be3fa0a746fb5b1b7c7fea78eb926c208
-   ```
+3. An unclear error in Express, a web framework for Node. Commit `c3fb7e5adc1fd40e301ed1e25f0d5b5a393d0295`.
 
-   "`@pysnooper.snoop('/tmp/snoop.log')` ile dosyaya yazdırınca NameError alıyorum, ekrana yazdırınca sorun yok. Şunu düzelt." (Writing the log to a file gives a NameError, printing to the screen works. Fix this.)
+   "Rendering a view whose file extension belongs to a module without a view engine fails with a TypeError that tells me nothing. Find the cause and make the error say what is wrong."
 
-3. Unclear error in Express (run `npm install` first):
-
-   ```bash
-   git clone https://github.com/expressjs/express && cd express
-   git checkout c3fb7e5adc1fd40e301ed1e25f0d5b5a393d0295
-   ```
-
-   "Rendering a view called `page.send` fails with 'this.engine is not a function', which tells me nothing. Find the cause and make the error say what is wrong."
-
-In Claude Code you can also call the skill by name with `/kok-neden:kok-neden`.
+You can also call the skill by its name, kok-neden.
 
 ## Troubleshooting
 
-- The skill did not load: mention "kok-neden" in your message or call it by name. In Claude Code, run `/reload-plugins` after installing.
-- Claude says it cannot prove the cause: it could not run the project. Give it the exact error text, the steps and the versions, or open the project where Claude can run commands.
+- The skill did not load: mention "kok-neden" in your message, or start a new session after you add the plugin.
+- Claude says it cannot prove the cause: it could not run the project. Give it the exact error text, the steps and the versions, or open the project where Claude can run it.
 - Claude stops and asks before the fix: the change touches data, sign-in code, a live system or more than one reasonable solution. Answer the question and it goes on.
 - The investigation is too long for a small bug: say that the cause is known and name the line. Claude still checks it before changing code.
 
@@ -70,7 +47,7 @@ In Claude Code you can also call the skill by name with `/kok-neden:kok-neden`.
 
 ## Data and permissions
 
-The plugin is one Markdown instruction file. It has no scripts, hooks or MCP servers, collects no data and connects to no service. Claude runs your project's own commands under the permissions you give it.
+The plugin is one instruction file in plain text. It contains no code, collects no data and connects to no service. While it investigates a bug, Claude runs your project and its tests with the access you give it.
 
 ## Help
 
@@ -84,4 +61,4 @@ Küçük düzeltmeyi kendisi yapar. Veri silme, veritabanı şeması, giriş ve 
 
 Örnek istekler yukarıdaki Example prompts bölümünde. Üçü de herkese açık projelerden, sabit bir commit'teki gerçek hatalar. Skill yüklenmezse mesajında "kok-neden" yaz.
 
-Bu erken bir sürümdür. 0.1.0 özel bir projenin üç eski hatasında, 0.3.0 yukarıdaki üç açık kaynak hatasında denendi. Neden her seferinde bulundu. Bunlar küçük denemeler ve skill'in Claude'dan tek başına daha iyi sonuç verip vermediği ölçülmedi. Eklentide betik yoktur, veri toplamaz, hiçbir servise bağlanmaz.
+Bu erken bir sürümdür. 0.1.0 özel bir projenin üç eski hatasında, 0.3.0 yukarıdaki üç açık kaynak hatasında denendi. Neden her seferinde bulundu. Bunlar küçük denemeler ve skill'in Claude'dan tek başına daha iyi sonuç verip vermediği ölçülmedi. Eklentide kod yoktur, veri toplamaz, hiçbir servise bağlanmaz.
