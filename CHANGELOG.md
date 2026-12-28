@@ -4,6 +4,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+
+### Changed
+
+- Before it edits a file, Claude keeps a copy of it and goes back to that copy when a fix fails. Going back to the last commit could delete work the user had not committed.
+- The rule about commands that write to a real database or service now covers the direct fix as well.
+- The direct fix says what to do when a project has no tests, when the test suite is too long, when a test is flaky and when several separate bugs are reported. If the bug can't be reproduced, Claude goes to the investigation.
+
+### Added
+
+- Eval case `keeps-unsaved-work`.
+
 ## [0.5.1] - 2026-12-28
 
 ### Changed

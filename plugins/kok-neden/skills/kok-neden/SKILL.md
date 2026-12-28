@@ -13,13 +13,19 @@ license: MIT
 
 Hangi yolda olduğunu çalıştırdığın denetimin sonucu belirler.
 
+İki yolda da geçerli:
+
+- Bir komutu çalıştırmadan önce etkisini düşün. Test ya da betik gerçek veritabanına veya dış servise yazıyorsa çalıştırma, önce sor.
+- Kullanıcının kaydedilmemiş çalışmasını koru. Dosyayı değiştirmeden önce o anki hâlini proje dışında geçici bir yere kopyala. Geri alırken bu kopyaya dön, sürüm kontrolündeki son hâline dönme. Yoksa kullanıcının henüz commit'lemediği iş silinir.
+- Birbirinden bağımsız birden fazla hata bildirildiyse her birini ayrı ele al. Biri araştırma gerektirirse tutan düzeltmeleri geri alma.
+
 ## Hızlı düzeltme
 
-1. Kod değiştirmeden önce hatayı çalıştırıp gör ve testlerin o anki sonucunu not et. Hangi hataların zaten var olduğunu bilmezsen yeni bir hata çıkardığını anlayamazsın. Kullanıcının kaydedilmemiş çalışması varsa ona dokunma.
+1. Kod değiştirmeden önce hatayı çalıştırıp gör ve testlerin o anki sonucunu not et. Hangi hataların zaten var olduğunu bilmezsen yeni bir hata çıkardığını anlayamazsın. Hatayı göremiyorsan düzeldiğini de göremezsin, araştırmaya geç.
 2. İlgili kodu oku ve doğrudan düzelt. Bu yolda hipotez tablosu ve uzun rapor yok.
 3. Denetle:
    - Bildirilen hata aynı koşullarda gitti mi?
-   - Bütün testler ve derleme en az eskisi kadar iyi mi? Önceden geçen her şey yine geçmeli.
+   - Bütün testler ve derleme en az eskisi kadar iyi mi? Önceden geçen her şey yine geçmeli. Projede test yoksa değişikliğin dokunduğu işlevi küçük bir komutla çalıştır. Testlerin tamamı çok uzun sürüyorsa ilgili olanları çalıştır ve hangilerini çalıştırmadığını yaz.
    - Testin denemediği yakın bir koşulda da doğru çalışıyor mu? Birini seç: ikinci çağrı, araya zaman girmesi, sınır değeri ya da değiştirdiğin kodu kullanan başka bir yer.
 
 Üçünün de cevabı evetse yeni kodu hemen ver. Hatanın nedenini, ne değiştiğini, neyi çalıştırdığını ve değişikliğin etkilediği başka yerleri birkaç cümleyle yaz. Araştırmaya geçme.
@@ -27,11 +33,11 @@ Hangi yolda olduğunu çalıştırdığın denetimin sonucu belirler.
 Şu durumlarda hızlı düzeltme tutmamıştır:
 
 - Bildirilen hata sürüyor.
-- Hata gitti ama başka bir test, dosya ya da özellik hata veriyor.
+- Hata gitti ama başka bir test, dosya ya da özellik hata veriyor. Bir test bazen geçip bazen kalıyorsa onu değişikliğinden önceki kopyada da birkaç kez çalıştır, eskiden de öyleyse sayma ve kullanıcıya bildir.
 - Testler geçiyor ama denediğin yakın koşulda yanlış sonuç çıkıyor.
 - Hata yalnızca susturuldu: yakalanıp yutuldu, test değiştirildi ya da atlandı, uyarı kapatıldı.
 
-O zaman ikinci bir hızlı deneme yapma. Kendi değişikliğini geri al, neyi değiştirdiğini ve ne gördüğünü not et. Bu sonuç araştırmanın ilk kanıtıdır. Kök neden araştırmasına geç.
+O zaman ikinci bir hızlı deneme yapma. Aldığın kopyaya dön, neyi değiştirdiğini ve ne gördüğünü not et. Bu sonuç araştırmanın ilk kanıtıdır. Kök neden araştırmasına geç.
 
 Hızlı düzeltmeyi atlayıp doğrudan araştırmaya başla:
 
@@ -55,11 +61,9 @@ Araştırmanın boyunu hataya göre ayarla. Hızlı düzeltmenin sonucu nedeni a
 
 1. Beklenen ve gerçekleşen davranışı birer cümleyle yaz.
 2. Hata mesajını, stack trace'i ve ilgili logu baştan sona oku. İlk hatayı, onun yol açtığı sonraki hatalardan ayır.
-3. Sürüm kontrolünün durumuna ve son değişikliklere bak. Kullanıcının kaydedilmemiş çalışması varsa ona dokunma.
+3. Sürüm kontrolünün durumuna ve son değişikliklere bak.
 4. İlgili kodu, testleri ve yapılandırmayı incele.
 5. Hatayı en az adımla yeniden üret. Mümkünse başarısız olan bir teste çevir.
-
-Bir komutu çalıştırmadan önce etkisini düşün. Test ya da betik gerçek veritabanına veya dış servise yazıyorsa çalıştırma, önce sor.
 
 Hatayı yeniden üretemiyorsan ortamı, veriyi, sürümleri ve zamanlamayı karşılaştır. Eksik kalan bilgiyi kullanıcıdan iste: tam hata metni, adımlar, cihaz ya da ortam.
 
@@ -90,7 +94,7 @@ Her olası neden için kısa bir hipotez yaz:
 
 Bilinen bir projede hatırladığın yama da bir hipotezdir. Onu da deneyle sına.
 
-Deneyde her seferinde tek değişkeni değiştir. Hipotez çürürse onu bırak ve deneme değişikliğini geri al.
+Deneyde her seferinde tek değişkeni değiştir. Hipotez çürürse onu bırak ve kopyaya dön.
 
 Birden fazla hipotez varsa kaydını tut:
 
@@ -136,7 +140,7 @@ Düzeltmeyi nedenin doğduğu yerde yap. İlgisiz temizlik ve yeniden yazma ekle
 
 Aynı hatalı kalıbı projenin geri kalanında ara. Bulduklarını bildir, kapsam dışındakileri sormadan değiştirme.
 
-Düzeltme tutmazsa üstüne yama ekleme. Değişikliğini geri al, yeni gözlemi kanıta ekle ve 2. aşamaya dön.
+Düzeltme tutmazsa üstüne yama ekleme. Kopyaya dön, yeni gözlemi kanıta ekle ve 2. aşamaya dön.
 
 ### 5. Doğrula
 
@@ -144,7 +148,7 @@ Düzeltme tutmazsa üstüne yama ekleme. Değişikliğini geri al, yeni gözlemi
 2. İlgili testleri ve derlemeyi çalıştır.
 3. Düzeltmenin kendisini sına. 4. aşamadaki listeden başarısız testin kapsamadığı en az bir koşulu dene: ikinci çağrı, araya zaman girmesi, sınır değeri ya da başka bir çağıran. Eklediğin değerin ne zaman hesaplandığına bak: program başlarken bir kez mi, her çağrıda mı?
 4. Uygunsa bu hatayı yakalayan bir test ekle. Testin düzeltme olmadan başarısız olduğunu gör.
-5. Geçici logları ve deneme kodunu temizle.
+5. Geçici logları, deneme kodunu ve aldığın kopyaları temizle.
 6. Değişikliklerin tam farkını (diff) oku, yalnızca gereken değişikliklerin kaldığından emin ol.
 
 Çalıştıramadığın bir testi geçmiş gibi gösterme. Neyin neden doğrulanamadığını söyle.

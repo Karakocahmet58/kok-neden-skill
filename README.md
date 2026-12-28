@@ -27,12 +27,12 @@ Kuralların tamamı [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) dosy
 
 ### Durum
 
-Sürüm 0.5.1, erken bir sürüm. Önce hızlı düzeltme deneme sırası 0.5.0 ile geldi ve üç küçük vakada denendi ([TRIALS.md](TRIALS.md)). Daha eski sürümlerle iki deneme yapıldı:
+Sürüm 0.6.0, erken bir sürüm. Önce hızlı düzeltme deneme sırası 0.5.0 ile geldi ve üç küçük vakada denendi ([TRIALS.md](TRIALS.md)). Daha eski sürümlerle iki deneme yapıldı:
 
 - 0.1.0, özel bir projenin üç eski hatasında denendi. Commit başlıkları önceden biliniyordu, Chrome ve Windows davranışı Linux'ta taklit edildi.
 - 0.3.0, tqdm, PySnooper ve Express'in rastgele seçilen üç eski hatasında denendi. Projelerin kendi düzeltmelerine en son bakıldı. Bu denemeleri [TRIALS.md](TRIALS.md) dosyasındaki adımlarla tekrarlayabilirsin.
 
-Altısında da bulunan neden, projenin kendi düzeltmesiyle aynı çıktı. Açık kaynak projeleri Claude önceden biliyor olabilir. Skill olmadan aynı işin nasıl gideceği ölçülmedi, bunun için `evals/` klasöründe altı vaka hazır. Sen de denersen gördüğünü [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) olarak yazabilirsin.
+Altısında da bulunan neden, projenin kendi düzeltmesiyle aynı çıktı. Açık kaynak projeleri Claude önceden biliyor olabilir. Skill olmadan aynı işin nasıl gideceği ölçülmedi, bunun için `evals/` klasöründe yedi vaka hazır. Sen de denersen gördüğünü [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) olarak yazabilirsin.
 
 ### Kurulum
 
@@ -96,7 +96,7 @@ python3 tools/eval.py --check # deneme vakalarını denetler, model çağırmaz
 python3 tools/eval.py --case worker-time --runs 1   # skill'li ve skill'siz karşılaştırma
 ```
 
-Son komut Claude hesabının kullanımından harcar. Seçenek vermezsen altı vakanın her biri skill'li ve skill'siz üçer kez çalışır.
+Son komut Claude hesabının kullanımından harcar. Seçenek vermezsen yedi vakanın her biri skill'li ve skill'siz üçer kez çalışır.
 
 `v` ile başlayan bir etiket gönderildiğinde GitHub Actions paketi bir Release'e ekler. Katkı için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bak.
 
@@ -124,12 +124,12 @@ The instructions in [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) are 
 
 ### Status
 
-Version 0.5.1, an early version. The direct fix step came with 0.5.0 and was tried on three small cases ([TRIALS.md](TRIALS.md)). Earlier versions had two small rounds of trials:
+Version 0.6.0, an early version. The direct fix step came with 0.5.0 and was tried on three small cases ([TRIALS.md](TRIALS.md)). Earlier versions had two small rounds of trials:
 
 - 0.1.0 was tried on three past bugs of a private project. The commit titles were known beforehand, and Chrome and Windows behavior was simulated on Linux.
 - 0.3.0 was tried on three randomly picked past bugs of tqdm, PySnooper and Express. The projects' own fixes were opened last. You can repeat these with the steps in [TRIALS.md](TRIALS.md).
 
-In all six the cause found matched the project's own fix. Claude may already know the open source projects. The same work without the skill was not measured. `evals/` has six cases ready for that. If you try it, please open an [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) with what you saw.
+In all six the cause found matched the project's own fix. Claude may already know the open source projects. The same work without the skill was not measured. `evals/` has seven cases ready for that. If you try it, please open an [issue](https://github.com/Karakocahmet58/kok-neden-skill/issues) with what you saw.
 
 ### Install
 
@@ -165,7 +165,7 @@ python3 tools/eval.py --check                      # checks the cases, calls no 
 python3 tools/eval.py --case worker-time --runs 1  # one case, with and without the skill
 ```
 
-The second command uses your Claude account. Without options, each of the six cases runs three times with the skill and three times without it.
+The second command uses your Claude account. Without options, each of the seven cases runs three times with the skill and three times without it.
 
 ### License
 

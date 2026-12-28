@@ -2,6 +2,10 @@
 
 Türkçe özet aşağıda.
 
+## Version 0.6.0, December 28, 2026
+
+`keeps-unsaved-work` is `quick-fix-breaks-other` with one more function in `names.py` that the user has not committed. Going back to the last commit after the failed fix deleted that function. Going back to the copy taken before the fix kept it, and the fix in `directory.py` passed both tests. The steps were run by hand by the session that wrote the rule.
+
 ## Version 0.5.0, December 28, 2026
 
 The new order, a direct fix first, was followed by hand on three of the small cases in `evals/`. The author's session wrote both the rules and two of the cases, so this only shows that the steps lead where they should. No model was scored.

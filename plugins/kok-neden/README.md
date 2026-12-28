@@ -8,7 +8,7 @@ Claude'a bir hatayı düzeltmesini söylediğinde önce doğrudan düzeltmeyi de
 
 First, a direct fix. Claude runs the failure and the tests before the change, fixes the code, then checks three things: the reported bug is gone, everything that passed before still passes, and the fix also holds under one nearby condition that the tests do not cover. If all three hold, it hands over the code with a short note.
 
-If one of them fails, or the bug was only silenced, Claude reverts its change and starts an investigation:
+If one of them fails, or the bug was only silenced, Claude goes back to the copy it took before the change, so your uncommitted work stays, and starts an investigation:
 
 1. Investigates: reads the whole error and log, checks recent changes and reproduces the bug.
 2. Traces the wrong value back to the first place it went wrong.
