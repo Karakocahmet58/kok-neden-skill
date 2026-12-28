@@ -27,7 +27,7 @@ Kuralların tamamı [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) dosy
 
 ### Durum
 
-Sürüm 0.5.0, erken bir sürüm. Önce hızlı düzeltme deneme sırası bu sürümle geldi ve üç küçük vakada denendi ([TRIALS.md](TRIALS.md)). Daha eski sürümlerle iki deneme yapıldı:
+Sürüm 0.5.1, erken bir sürüm. Önce hızlı düzeltme deneme sırası 0.5.0 ile geldi ve üç küçük vakada denendi ([TRIALS.md](TRIALS.md)). Daha eski sürümlerle iki deneme yapıldı:
 
 - 0.1.0, özel bir projenin üç eski hatasında denendi. Commit başlıkları önceden biliniyordu, Chrome ve Windows davranışı Linux'ta taklit edildi.
 - 0.3.0, tqdm, PySnooper ve Express'in rastgele seçilen üç eski hatasında denendi. Projelerin kendi düzeltmelerine en son bakıldı. Bu denemeleri [TRIALS.md](TRIALS.md) dosyasındaki adımlarla tekrarlayabilirsin.
@@ -124,7 +124,7 @@ The instructions in [SKILL.md](plugins/kok-neden/skills/kok-neden/SKILL.md) are 
 
 ### Status
 
-Version 0.5.0, an early version. The direct fix step is new in this version and was tried on three small cases ([TRIALS.md](TRIALS.md)). Earlier versions had two small rounds of trials:
+Version 0.5.1, an early version. The direct fix step came with 0.5.0 and was tried on three small cases ([TRIALS.md](TRIALS.md)). Earlier versions had two small rounds of trials:
 
 - 0.1.0 was tried on three past bugs of a private project. The commit titles were known beforehand, and Chrome and Windows behavior was simulated on Linux.
 - 0.3.0 was tried on three randomly picked past bugs of tqdm, PySnooper and Express. The projects' own fixes were opened last. You can repeat these with the steps in [TRIALS.md](TRIALS.md).

@@ -28,6 +28,8 @@ RULES = {
     "Claude Code command": r"(?<![\w/.:)])/(?:plugin|reload-plugins|mcp|config)\b",
     "character code": r"&#?\w+;",
     "dotted code": r"(?<![\w/.@-])(?:this|self|window|document|process|os|sys)\.\w+",
+    "web address": r"https?://|\bwww\.",
+    "words joined by a slash": r"(?<![\w/.:-])[^\W\d]+/[^\W\d]+",
     "link that is not plain": r"\]\((?:[^)\s]*[^\x00-\x7F][^)]*|[^)]*\s[^)]*)\)",
 }
 
@@ -38,6 +40,10 @@ def main() -> int:
     for path in sorted(p for p in root.rglob("*") if p.is_file() and p.suffix in {".md", ".json", ".txt", ""}):
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             for name, pattern in RULES.items():
+                if name == "web address" and path.name == "plugin.json":
+                    continue  # homepage and repository have to be addresses
+                if name == "words joined by a slash" and path.name.startswith("LICENSE"):
+                    continue
                 for match in re.finditer(pattern, line):
                     print(f"{path}:{number}: {name}: {match.group(0).strip()}")
                     found += 1

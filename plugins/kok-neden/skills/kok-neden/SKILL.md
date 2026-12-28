@@ -142,7 +142,7 @@ Düzeltme tutmazsa üstüne yama ekleme. Değişikliğini geri al, yeni gözlemi
 
 1. İlk hata senaryosunu aynı koşullarda tekrar çalıştır.
 2. İlgili testleri ve derlemeyi çalıştır.
-3. Düzeltmenin kendisini sına. 4. aşamadaki listeden başarısız testin kapsamadığı en az bir koşulu dene: ikinci çağrı, araya zaman girmesi, sınır değeri ya da başka bir çağıran. Eklediğin değerin ne zaman hesaplandığına bak: modül yüklenirken bir kez mi, her çağrıda mı?
+3. Düzeltmenin kendisini sına. 4. aşamadaki listeden başarısız testin kapsamadığı en az bir koşulu dene: ikinci çağrı, araya zaman girmesi, sınır değeri ya da başka bir çağıran. Eklediğin değerin ne zaman hesaplandığına bak: program başlarken bir kez mi, her çağrıda mı?
 4. Uygunsa bu hatayı yakalayan bir test ekle. Testin düzeltme olmadan başarısız olduğunu gör.
 5. Geçici logları ve deneme kodunu temizle.
 6. Değişikliklerin tam farkını (diff) oku, yalnızca gereken değişikliklerin kaldığından emin ol.
@@ -153,7 +153,7 @@ Düzeltme tutmazsa üstüne yama ekleme. Değişikliğini geri al, yeni gözlemi
 
 Araştırma sırasında şunlardan birini yapmak üzereysen 2. aşamaya dön. İlk ikisi ile uyarı susturma hızlı düzeltmede de yasak:
 
-- Nedenini bilmeden `try/catch`, null kontrolü, bekleme süresi ya da yeniden deneme eklemek
+- Nedenini bilmeden hatayı yakalayıp yutan kod, null kontrolü, bekleme süresi ya da yeniden deneme eklemek
 - Testi geçsin diye değiştirmek, atlamak, silmek ya da süre sınırını yükseltmek
 - Düzeltmeyi yalnızca başarısız test artık geçtiği için doğru saymak
 - Tutmayan düzeltmenin üstüne ikinci bir düzeltme eklemek

@@ -4,6 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-28
+
+### Changed
+
+- The plugin folder has no web addresses in its text and no slash between two words. The directory refused 0.5.0 because an update may not change the text of a plugin that has them. The rules of `kok-neden` are the same.
+- `tools/check_text.py` looks for both.
+
 ## [0.5.0] - 2026-12-28
 
 ### Changed

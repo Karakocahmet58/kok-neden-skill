@@ -22,7 +22,7 @@ If Claude cannot run the project, it gives you the code, says that it is unteste
 
 ## Example prompts
 
-Each example is a real bug in a public project at a fixed commit. Open Claude in a copy of the project at that commit and paste the prompt. Version 0.3.0 was tried on the same three bugs, starting from their failing tests. The steps to get each project and the results are in [the trial notes](https://github.com/Karakocahmet58/kok-neden-skill/blob/main/TRIALS.md).
+Each example is a real bug in a public project at a fixed commit. Open Claude in a copy of the project at that commit and paste the prompt. Version 0.3.0 was tried on the same three bugs, starting from their failing tests. The steps to get each project and the results are in the trial notes, the TRIALS file of the project on GitHub.
 
 1. A crash in tqdm, a progress bar library for Python. Commit `bef86db56654d271838b145ad77f7040a73a7b4d`.
 
@@ -58,7 +58,7 @@ The plugin is one instruction file in plain text. It contains no code, collects 
 
 ## Help
 
-If the skill doesn't load, mention it by name in your message. Report problems at [GitHub issues](https://github.com/Karakocahmet58/kok-neden-skill/issues), and security problems as described in [SECURITY.md](https://github.com/Karakocahmet58/kok-neden-skill/blob/main/SECURITY.md).
+If the skill doesn't load, mention it by name in your message. Report problems as an issue on the project's GitHub page, which the listing links to. For a security problem, open an issue without the details and the maintainer will arrange a private way to share them.
 
 ## Türkçe
 
