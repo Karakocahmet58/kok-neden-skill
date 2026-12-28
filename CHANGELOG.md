@@ -4,6 +4,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-28
+
+### Changed
+
+- The stage headings are back at their 0.4.1 level and a few lines are reworded. The rules are the same. The directory refused 0.5.0, 0.5.1 and 0.6.0, most likely because its check drops the space after a full stop and read the changed heading "5. Doğrula" as the address "5.do".
+
+### Added
+
+- `tools/check_update.py` looks for this in the lines that changed since the published version.
+
 ## [0.6.0] - 2026-12-28
 
 ### Changed

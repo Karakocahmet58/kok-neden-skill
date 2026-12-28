@@ -1,7 +1,7 @@
 {
   "name": "kok-neden",
   "displayName": "Kök Neden",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Fixes a bug directly first and hands over the code when the checks pass. If the bug stays or something else breaks, Claude proves the root cause with an experiment and fixes it at the source. Instructions in Turkish.",
   "author": {
     "name": "Ahmet Karakoç",

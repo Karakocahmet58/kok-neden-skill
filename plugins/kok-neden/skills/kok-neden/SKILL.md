@@ -57,7 +57,7 @@ Okuma, log toplama, geçici log satırı ve geri alınabilir teşhis deneyleri a
 
 Araştırmanın boyunu hataya göre ayarla. Hızlı düzeltmenin sonucu nedeni açıkça gösterdiyse aşamaları kısa geç, kanıt yine gerekir. Neden belirsizse ya da birden fazla parçayı ilgilendiriyorsa aşamaların tamamını uygula.
 
-### 1. Araştır
+## 1. Araştır
 
 1. Beklenen ve gerçekleşen davranışı birer cümleyle yaz.
 2. Hata mesajını, stack trace'i ve ilgili logu baştan sona oku. İlk hatayı, onun yol açtığı sonraki hatalardan ayır.
@@ -67,7 +67,7 @@ Araştırmanın boyunu hataya göre ayarla. Hızlı düzeltmenin sonucu nedeni a
 
 Hatayı yeniden üretemiyorsan ortamı, veriyi, sürümleri ve zamanlamayı karşılaştır. Eksik kalan bilgiyi kullanıcıdan iste: tam hata metni, adımlar, cihaz ya da ortam.
 
-### 2. İzini sür
+## 2. İzini sür
 
 Hatanın göründüğü noktadan geriye doğru git. Her adımda "Bu değer buraya gelmeden önce doğru muydu?" diye sor. Doğrudan yanlışa döndüğü ilk yeri bul. Bu yer, hatanın göründüğü dosyadan farklı bir dosyada, ortak bir yardımcı fonksiyonda ya da bir bağımlılıkta olabilir.
 
@@ -83,7 +83,7 @@ Duruma uyanlara bak:
 
 Daha önce çalışıyorsa neyin değiştiğini ara: commit geçmişi, sürümler arasındaki fark, gerekirse ayrı bir çalışma kopyasında commit'ler arasında ikili arama (bisect). Projede çalışan benzer bir kod varsa bozuk olanla karşılaştır. Kütüphane davranışını tahmin etme, kullanılan sürümün belgesine ya da kaynağına bak.
 
-### 3. Kanıtla
+## 3. Kanıtla
 
 Her olası neden için kısa bir hipotez yaz:
 
@@ -103,7 +103,7 @@ Birden fazla hipotez varsa kaydını tut:
 
 Durum doğrulandı, çürütüldü ya da belirsiz olabilir.
 
-#### Düzeltmeye geçiş koşulu
+### Düzeltmeye geçiş koşulu
 
 Dört sorunun cevabı da kanıta dayanıyorsa 4. aşamaya geç:
 
@@ -114,11 +114,11 @@ Dört sorunun cevabı da kanıta dayanıyorsa 4. aşamaya geç:
 
 Dördüncü deney yapılamıyorsa nedenini söyle ve kanıtın hangi noktada zayıf kaldığını belirt.
 
-#### İki hipotez tutmazsa
+### İki hipotez tutmazsa
 
 Dur. Varsayımları, logu ve yeniden üretme adımlarını baştan gözden geçir, araştırma alanını genişlet. Kullanıcıya eldeki kanıtı ve belirsizliği kısaca yaz. Yeni bir kanıt bulursan yeni hipotez kur, aynı yaklaşımı tekrarlama.
 
-### 4. Düzelt
+## 4. Düzelt
 
 Kodu yazmadan önce:
 
@@ -142,14 +142,15 @@ Aynı hatalı kalıbı projenin geri kalanında ara. Bulduklarını bildir, kaps
 
 Düzeltme tutmazsa üstüne yama ekleme. Kopyaya dön, yeni gözlemi kanıta ekle ve 2. aşamaya dön.
 
-### 5. Doğrula
+## 5. Doğrula
 
 1. İlk hata senaryosunu aynı koşullarda tekrar çalıştır.
 2. İlgili testleri ve derlemeyi çalıştır.
 3. Düzeltmenin kendisini sına. 4. aşamadaki listeden başarısız testin kapsamadığı en az bir koşulu dene: ikinci çağrı, araya zaman girmesi, sınır değeri ya da başka bir çağıran. Eklediğin değerin ne zaman hesaplandığına bak: program başlarken bir kez mi, her çağrıda mı?
 4. Uygunsa bu hatayı yakalayan bir test ekle. Testin düzeltme olmadan başarısız olduğunu gör.
-5. Geçici logları, deneme kodunu ve aldığın kopyaları temizle.
+5. Geçici logları ve deneme kodunu temizle.
 6. Değişikliklerin tam farkını (diff) oku, yalnızca gereken değişikliklerin kaldığından emin ol.
+7. İşin sonunda aldığın kopyaları sil.
 
 Çalıştıramadığın bir testi geçmiş gibi gösterme. Neyin neden doğrulanamadığını söyle.
 

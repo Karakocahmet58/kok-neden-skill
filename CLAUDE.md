@@ -36,6 +36,7 @@ claude --plugin-dir plugins/kok-neden   # skill'i yüklü bir oturumda dener
 - Metinlerde uzun tire, abartılı övgü ve başlıklarda emoji kullanma.
 - Denenmemiş bir şeyi denenmiş gibi yazma. Deneme yapılan özel projelerin adını herkese açık dosyalara koyma.
 - Eklentinin `name` alanını değiştirme. Yayımlanan sürümde `plugin.json` içindeki `version` alanını artır ve `CHANGELOG.md` dosyasına yaz.
-- Eklenti klasöründeki hiçbir metne kurulum adımı, kabuk komutu ya da paket yöneticisi adı yazma. Anthropic'in dizini 0.4.0'ı bu yüzden reddetti. Böyle adımlar depo README'sine ya da `TRIALS.md` dosyasına gider. Web adresi ve iki kelimeyi birleştiren eğik çizgi de yazma, 0.5.0 güncellemesi büyük olasılıkla bunlardan reddedildi.
+- Eklenti klasöründeki hiçbir metne kurulum adımı, kabuk komutu ya da paket yöneticisi adı yazma. Anthropic'in dizini 0.4.0'ı bu yüzden reddetti. Böyle adımlar depo README'sine ya da `TRIALS.md` dosyasına gider. Web adresi ve iki kelimeyi birleştiren eğik çizgi de yazma, dizin bunları işaretleyebilir.
+- Yayındaki sürüme göre değişen satırları `python3 tools/check_update.py YAYINDAKI_COMMIT` ile denetle. Dizin noktadan sonraki boşluğu yok sayıyor gibi görünüyor: "5. Doğrula" yazısını `5.do` adresi sanıp güncellemeyi reddetti.
 - Ana dala göndermek dizindeki eklentiye yeni sürüm demektir. Önce ayrı bir dala koy ve dizinin doğrulama adımından geçir.
 - Eklenti klasörüne betik, hook, MCP sunucusu ya da anahtar örneği ekleme. `.gitattributes` dosyası da ekleme, Anthropic'in denetimine takılabilir.
