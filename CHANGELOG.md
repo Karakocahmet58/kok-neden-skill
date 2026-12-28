@@ -4,6 +4,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+
+### Changed
+
+- `kok-neden` now starts with a direct fix. When the reported bug is gone, everything that passed before still passes and the fix holds under one nearby condition, Claude hands over the code right away. Otherwise it reverts the change and investigates the root cause as before.
+- Bugs that come back, bugs that only happen now and then, and requests for the root cause go straight to the investigation. Risky changes still need approval on both paths.
+
+### Added
+
+- Two eval cases: `quick-fix-holds` and `quick-fix-breaks-other`.
+
+### Fixed
+
+- `tools/check_text.py` no longer takes "indirim" (discount) for a download step.
+- The eval fixtures no longer fail when commit signing is turned on in the user's own settings.
+
 ## [0.4.1] - 2026-12-27
 
 ### Changed

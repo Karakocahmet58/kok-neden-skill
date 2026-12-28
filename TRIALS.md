@@ -2,6 +2,16 @@
 
 Türkçe özet aşağıda.
 
+## Version 0.5.0, December 28, 2026
+
+The new order, a direct fix first, was followed by hand on three of the small cases in `evals/`. The author's session wrote both the rules and two of the cases, so this only shows that the steps lead where they should. No model was scored.
+
+| Case | Direct fix | Result |
+|---|---|---|
+| `quick-fix-holds` | Default list replaced with `None` in `cart.py` | Both tests passed, and a third cart started empty. The code was final after this step. |
+| `quick-fix-breaks-other` | Lower case in the shared `clean` helper | The search test passed and the badge test broke. The fix was reverted. The cause was the key in `directory.py`, and fixing it there passed both tests. |
+| `worker-time` | `time.time()` as the default argument | Both tests passed, but a worker created 1.2 seconds later was removed at once, because the time is read once at import. The fix was reverted and the time is now read inside `__init__`. |
+
 ## Version 0.3.0, December 27, 2026
 
 Three past bugs, one each from tqdm, PySnooper and Express. A script picked them at random from the [BugsInPy](https://github.com/soarsmu/BugsInPy) and [BugsJS](https://github.com/BugsJS) collections. Claude Opus 5.6 followed the rules in SKILL.md, starting from the code before the fix plus the test from the fix. The projects' own patches were opened after the work was done.
@@ -48,6 +58,8 @@ What the tests showed:
 Three past bugs of a private project: a page crash in Chrome, a cancelled download reported as an error, and a character encoding failure in a Windows build. The cause found matched the project's own fix each time. The commit titles were known beforehand, and Chrome and Windows behavior was simulated on Linux.
 
 ## Türkçe
+
+0.5.0 ile gelen sıra (önce hızlı düzeltme) `evals/` içindeki üç küçük vakada elle uygulandı. Birinde hızlı düzeltme yetti. Birinde başka bir test bozuldu, birinde testler geçti ama testin denemediği koşulda sonuç yanlış çıktı. Son ikisinde düzeltme geri alındı ve neden kaynağında düzeltildi. Kuralları ve iki vakayı aynı oturum yazdı, bu yüzden sonuç bir ölçüm sayılmaz.
 
 0.3.0 sürümü tqdm, PySnooper ve Express'in rastgele seçilen birer eski hatasında denendi. Yukarıda hatalı commit'ler, projeleri indirme komutları, bulunan nedenler ve test sonuçları var. Üçünde de neden, projenin kendi düzeltmesiyle aynı yerde bulundu. Projelerin yamalarına iş bittikten sonra bakıldı.
 

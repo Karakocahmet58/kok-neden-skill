@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 RULES = {
-    "install or download step": r"\b(?:re|un)?install\w*|\bdownload\w*|\bkurulum\w*|\bindir\w*|\bgit clone\b",
+    "install or download step": r"\b(?:re|un)?install\w*|\bdownload\w*|\bkurulum\w*|\bindir(?!im)\w*|\bgit clone\b",
     "shell command": r"\b(?:git|gh|curl|wget|bash|sh|sudo|chmod|cd|rm|mkdir|cp|python3?|node|docker)\s+[-\w./~]*[a-z]\w*(?=[\s`]|$)",
     "package manager": r"\b(?:npm|npx|pnpm|yarn|bunx?|pip3?|pipx|uvx?|brew|apt(?:-get)?|cargo|gem)\b",
     "code block": r"^\s*```",

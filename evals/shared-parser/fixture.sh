@@ -39,4 +39,4 @@ if __name__ == "__main__":
 PY
 git init -q
 git add -A
-git -c user.name=eval -c user.email=eval@localhost commit -q -m "Initial version"
+git -c commit.gpgsign=false -c user.name=eval -c user.email=eval@localhost commit -q -m "Initial version"

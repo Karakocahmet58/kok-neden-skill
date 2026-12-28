@@ -25,6 +25,8 @@ jobs:
           python3 tools/lint_prose.py --headings-only plugins/kok-neden/skills/kok-neden/SKILL.md
       - name: Check plugin text for the directory
         run: python3 tools/check_text.py
+      - name: Test the tools
+        run: python3 -m unittest discover -s tests
       - name: Check JSON files
         run: python3 -m json.tool .claude-plugin/marketplace.json && python3 -m json.tool plugins/kok-neden/.claude-plugin/plugin.json
       - name: Check eval fixtures
